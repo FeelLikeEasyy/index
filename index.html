@@ -1,0 +1,16 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html>
+<body>
+  <script>
+    // Получаем code из URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const code = urlParams.get('code');
+    
+    if (code) {
+      // Отправляем код вашему боту через Telegram Web App
+      Telegram.WebApp.sendData(JSON.stringify({code: code}));
+    }
+  </script>
+</body>
+</html>
